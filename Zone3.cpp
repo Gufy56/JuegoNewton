@@ -17,7 +17,7 @@ static const float PI = 3.14159265f;
 const float Zone3::CRADLE_X = 700.0f;
 const float Zone3::CRADLE_PIVOT_Y = 320.0f;   // era 280 — sube el pivote
 const float Zone3::STRING_LEN = 110.0f;   // era 80  — cuerdas más largas
-const float Zone3::SPHERE_R = 24.0f;    // era 14  — esfera ~tamaño Newton
+const float Zone3::SPHERE_R = 24.0f;    // era 14  — esfera tamaño Newton
 const float Zone3::SPHERE_SPACING = 50.0f;    // era 30  — espacio para la esfera grande
 const float Zone3::MAX_ANGLE = 0.65f;   // ~37 grados
 
@@ -253,7 +253,7 @@ void Zone3::update(float dt, Player* player,
         narrativeTimer += dt;
         // Avanza al mensaje 2 cuando la cuna ha completado el primer impacto
         // y el jugador ha tenido 5 segundos para leer
-        if (narrativeTimer > 5.0f && cradleState >= CRADLE_SWINGING_OUT) {
+        if (narrativeTimer > 6.0f && cradleState >= CRADLE_SWINGING_OUT) {
             eqStage = Z3_EQ_CRADLE_2;
             narrativeTimer = 0.0f;
         }
@@ -262,7 +262,7 @@ void Zone3::update(float dt, Player* player,
     case Z3_EQ_CRADLE_2:
         narrativeTimer += dt;
         // Avanza al carrito despues de 5 segundos del segundo mensaje
-        if (narrativeTimer > 5.0f) {
+        if (narrativeTimer > 6.0f) {
             eqStage = Z3_EQ_CART;
             narrativeTimer = 0.0f;
         }
@@ -310,15 +310,8 @@ void Zone3::update(float dt, Player* player,
         // Inicio correcto: en t=0, esfera derecha esta en MAX (recien completo SWINGING_OUT)
         // -cos va de -1 a +1 a -1, etc.
         float raw = -decay * std::cos(omega * cradleTimer);
-
-        // raw < 0 → esfera DERECHA (4) esta fuera, alejandose a la derecha
-        // raw > 0 → esfera IZQUIERDA (0) esta fuera, alejandose a la IZQUIERDA
-        //
-        // En el render:  angle positivo = se mueve a la DERECHA del pivote
-        //                angle negativo = se mueve a la IZQUIERDA del pivote
-        // Por eso la esfera izquierda usa angulo NEGATIVO cuando sale hacia la izquierda
-        angle5 = (raw < 0.0f) ? -raw * MAX_ANGLE : 0.0f;   // positivo = derecha ✓
-        angle1 = (raw > 0.0f) ? -raw * MAX_ANGLE : 0.0f;   // NEGATIVO = izquierda ✓
+        angle5 = (raw < 0.0f) ? -raw * MAX_ANGLE : 0.0f;  
+        angle1 = (raw > 0.0f) ? -raw * MAX_ANGLE : 0.0f; 
 
         if (decay < 0.08f || cradleTimer > 8.0f) {
             angle1 = angle5 = 0.0f;

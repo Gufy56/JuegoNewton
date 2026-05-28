@@ -51,7 +51,6 @@ void HouseScreen::loadTextures() {
         }
     }
     enterButtonTex.load("assets/entrar_e.png");
-    // bloqueado.png opcional:
     bubbleTex.load("assets/prompt_bubble.png");  // sprite tipo nube/cartel
     lockedTex.load("assets/locked.png");         // sprite de candado/bloqueado
 }

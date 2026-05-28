@@ -46,7 +46,6 @@ EquationStage Zone1::eqStage = EQ_NONE;
 float         Zone1::eqTimer = 0.0f;
 bool          Zone1::hasEverPushed = false;
 
-// Nuevos estaticos en Zone1.cpp:
 static float storyTimer = 0.0f;  // timer global del nivel
 static bool  gKeyHinted = false; // ya se mostro el hint de [G]
 static bool  gKeyUsed = false; // jugador presiono G
@@ -418,7 +417,6 @@ void Zone1::render(float cameraX, Player* player, std::vector<Box>& boxes) {
         glVertex2f(sx - 9, sy + 16);
         glVertex2f(sx + 9, sy + 16);
         glEnd();
-        // Texto ► debajo del triangulo
         glRasterPos2f(sx - 4, sy - 6);
         glutBitmapCharacter(GLUT_BITMAP_HELVETICA_12, '>');
     }

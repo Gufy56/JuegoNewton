@@ -31,12 +31,8 @@ public:
     Texture jumpTexture, pushingTexture;
 
     // ---- Texturas carry ----
-    // TAMAÑO DEL SPRITE DE CARRY:
-    //   Si el PNG es más grande o tiene proporciones distintas a idle.png,
-    //   ajusta CARRY_W y CARRY_H hasta que se vea bien en pantalla.
-    //   Los demás sprites del cuerpo usan width=50 x height=50 unidades.
-    static constexpr float CARRY_W = 70.0f;  // ← cambia este valor
-    static constexpr float CARRY_H = 70.0f;  // ← cambia este valor
+    static constexpr float CARRY_W = 70.0f; 
+    static constexpr float CARRY_H = 70.0f;  
     Texture carryIdleTexture;
     Texture carryRun1Texture, carryRun2Texture, carryRun3Texture;
 

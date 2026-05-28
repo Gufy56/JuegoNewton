@@ -51,10 +51,6 @@ static const float HEAD_H = 70.0f;
 static const float HEAD_OFFSET_BASE = 45.0f; // igual que Player en idle
 
 // Sprite de apuntando
-// -- Para hacer el sprite mas ancho:  sube POINT_W
-// -- Para hacer el sprite mas alto:   sube POINT_H
-// -- Para moverlo a la derecha:       sube POINT_SHIFT_RIGHT (mueve el quad completo)
-// -- Para subirlo:                    sube POINT_SHIFT_UP
 static const float POINT_W = 100.5f;   // <-- ancho total del sprite
 static const float POINT_H = 110.0f;   // <-- alto total (mas que el idle para el brazo)
 static const float POINT_SHIFT_RIGHT = 10.0f;   // <-- desplazamiento horizontal del quad
@@ -220,7 +216,7 @@ void TitleScreen::render() {
     glClear(GL_COLOR_BUFFER_BIT);
 
     renderBackground();
-    renderTitle(); // descomenta cuando tengas el sprite del titulo
+    renderTitle();
     renderButton();
     renderNewton();
 
@@ -243,8 +239,6 @@ void TitleScreen::renderBackground() {
 // ============================================================
 
 void TitleScreen::renderTitle() {
-    // TODO: cargar en init(): titleTexture.load("assets/title.png");
-    // Dibujar centrado con animacion de caida + pulso.
 }
 
 
@@ -313,9 +307,6 @@ void TitleScreen::renderNewton() {
     float x1, x2, y1, y2;
 
     if (newtonPointing) {
-        // Anclar desde el pie hacia arriba
-        // POINT_SHIFT_RIGHT mueve todo el quad a la derecha
-        // POINT_SHIFT_UP    sube todo el quad
         y1 = footY + POINT_SHIFT_UP;
         y2 = footY + POINT_H + POINT_SHIFT_UP;
         x1 = nx - POINT_W * 0.35f + POINT_SHIFT_RIGHT;
@@ -348,10 +339,8 @@ void TitleScreen::renderNewton() {
     // -------------------------------------------------------
 
     // Coordenadas de la cabeza
-    // -- Para mover la cabeza horizontalmente al apuntar: cambia POINT_HEAD_OFFSET_X
-    // -- Para mover la cabeza verticalmente al apuntar:   cambia POINT_HEAD_OFFSET_Y
-    static const float POINT_HEAD_OFFSET_X = -5.0f;   // <-- ajusta horizontal
-    static const float POINT_HEAD_OFFSET_Y = 5.0f;   // <-- ajusta vertical
+    static const float POINT_HEAD_OFFSET_X = -5.0f;  
+    static const float POINT_HEAD_OFFSET_Y = 5.0f;  
 
     float headX = nx + (newtonPointing ? POINT_HEAD_OFFSET_X : 0.0f);
     float headY = ny + headOffsetY + (newtonPointing ? POINT_HEAD_OFFSET_Y : 0.0f);
@@ -402,7 +391,6 @@ void TitleScreen::renderText(const char* text, float x, float y,
 // ============================================================
 
 bool TitleScreen::isMouseOverButton(int mx, int my) {
-    // GLUT Y=0 esta arriba, OpenGL Y=0 esta abajo
     float gy = 600.0f - (float)my;
     return (mx >= BTN_CX - BTN_W / 2.0f && mx <= BTN_CX + BTN_W / 2.0f &&
         gy >= BTN_CY - BTN_H / 2.0f && gy <= BTN_CY + BTN_H / 2.0f);
@@ -439,7 +427,7 @@ void TitleScreen::mouseClick(int button, int state, int mx, int my) {
 
     if (button == GLUT_LEFT_BUTTON && state == GLUT_DOWN) {
         if (isMouseOverButton(mx, my)) {
-            SceneManager::setScene(SCENE_TUTORIAL);  // era SCENE_ZONE1, inconsistente con keyDown
+            SceneManager::setScene(SCENE_TUTORIAL);
         }
     }
 }

@@ -413,7 +413,7 @@ void Game::update(int value) {
     case SCENE_MAP:
     {
         if (player) {
-            const float HOUSE_FLOOR_Y = 140.0f;  // <- ajusta si Newton sigue flotando
+            const float HOUSE_FLOOR_Y = 140.0f; 
 
             // Movimiento horizontal
             player->velocityX += player->accelerationX;
@@ -505,7 +505,6 @@ void Game::update(int value) {
 //  render
 // ============================================================
 void Game::render() {
-    // AGREGAR ESTE BLOQUE AL INICIO, ANTES DE TODO LO DEMÁS:
     switch (SceneManager::currentScene) {
     case SCENE_TITLE:
     case SCENE_TUTORIAL:
@@ -740,7 +739,7 @@ void Game::initGameWorld() {
     appleGlowTex.load("assets/glow.png");
     questionMarkTex.load("assets/question_mark.png"); // sprite opcional
 
-    HouseScreen::loadTextures();   // <- agregar aqui
+    HouseScreen::loadTextures();
 
     // --- Constante de suelo ---
     //   grassLayer.y + grassLayer.height = -75 + 180 = 105
@@ -750,7 +749,7 @@ void Game::initGameWorld() {
     // --- Arbol (mucho mas lejos y mas grande que Newton) ---
     //   treeSize=200 => 4x el ancho de Newton (50). Ocupa 200x200 unidades de mundo.
     treeX = 2500.0f;           // lejos del spawn para incentivar explorar
-    treeSize = 450.0f;            // <- ajusta aqui si lo quieres mas grande
+    treeSize = 450.0f;
     treeY = FLOOR_TOP + treeSize / 2.2f;  // base del arbol en el suelo (= 205)
 
     // --- Manzana ---
@@ -783,7 +782,7 @@ void Game::initGameWorld() {
     boxes.clear();
     boxes.push_back(Box(450, FLOOR_TOP + 25.0f, 50, 50, 2.0f, true));   // ligera
     boxes.push_back(Box(650, FLOOR_TOP + 35.0f, 70, 70, 10.0f, true));   // pesada
-    // La caja fija esta comentada; descomenta si quieres un objeto inmovible
+    // La caja fija esta comentada
     // boxes.push_back(Box(850, FLOOR_TOP + 45.0f, 90, 90, 0.0f, false));
 
     // --- Casas flotantes ---
@@ -882,8 +881,8 @@ void Game::restoreTutorialWorld() {
     grassLayer.y = -75; grassLayer.width = 800; grassLayer.height = 180;
 
     // Restaurar plataformas y cajas del tutorial
-    const float FLOOR_TOP = grassLayer.y + grassLayer.height;   // 105
-    const float FLOOR_CENTERY = FLOOR_TOP - 10.0f;                 // 95
+    const float FLOOR_TOP = grassLayer.y + grassLayer.height;   
+    const float FLOOR_CENTERY = FLOOR_TOP - 10.0f;                 
     platforms.clear();
     platforms.push_back(Platform(4000, FLOOR_CENTERY, 8000, 20.0f, false));
     platforms.push_back(Platform(-10, 300, 20, 600, false));
@@ -934,7 +933,7 @@ void Game::restoreTutorialWorld() {
 
 void Game::initZone1() {
     // Cielo azul-nieve
-    glClearColor(0.68f, 0.82f, 0.92f, 1.0f);  // <- color en lugar de negro
+    glClearColor(0.68f, 0.82f, 0.92f, 1.0f); 
 
     // Fondos de nieve
     cloudsBackLayer.texture.load("assets/montañas_nieve.png");
@@ -977,7 +976,6 @@ void Game::initZone1() {
 }
 
 void Game::initZone2() {
-    // Cielo azul claro tipo tarde de verano
     glClearColor(0.45f, 0.70f, 0.92f, 1.0f);
 
     // Reutilizar cloudsBackLayer con las nubes del tutorial
@@ -1024,7 +1022,7 @@ void Game::initZone3() {
 void Game::updateGameWorld() {
     if (player == nullptr) { initGameWorld(); gameWorldReady = true; }
     const float dt = 0.016f;
-    const float FLOOR_TOP = grassLayer.y + grassLayer.height;   // ~105
+    const float FLOOR_TOP = grassLayer.y + grassLayer.height;  
 
     if (SceneManager::currentScene == SCENE_ZONE1) {
         static bool prevIce = true;
@@ -1063,7 +1061,7 @@ void Game::updateGameWorld() {
     // ---- Posicion de carry (gana sobre fisica) ----
     if (player->isCarrying && carriedBoxIndex >= 0) {
         Box& cbox = boxes[carriedBoxIndex];
-        const float CARRY_CLEARANCE = -15.0f;  // <- ajusta para subir/bajar la caja
+        const float CARRY_CLEARANCE = -15.0f;
         float headTopY = player->headOffsetY + 35.0f;
         cbox.x = player->x;
         cbox.y = player->y + headTopY + cbox.height / 2.0f + CARRY_CLEARANCE;
@@ -1132,11 +1130,6 @@ void Game::updateGameWorld() {
         if (gravitySeqTimer >= 9.0f) {
             gravitySeqState = GRAV_POST;
             gravitySeqTimer = 0.0f;
-            // =======================================================
-            // TODO: aqui empieza la nueva musica de fondo post-evento
-            // Descomenta y ajusta cuando tengas el archivo:
-            // AudioManager::playPostGravityMusic();
-            // =======================================================
         }
         break;
 
@@ -1185,12 +1178,6 @@ void Game::updateGameWorld() {
 
         if (musicFadeTimer >= 2.0f) {
             AudioManager::stopMusic();
-            // =======================================================
-            // TODO: aqui empieza musica_suspenso (ambiental atmosferica)
-            //   mientras el jugador explora hacia el arbol.
-            // Descomenta y ajusta cuando tengas el archivo:
-            //   AudioManager::playSuspenseBgMusic();
-            // =======================================================
         }
     }
 
@@ -1237,7 +1224,7 @@ void Game::updateGameWorld() {
 //  updateHouses
 // ============================================================
 void Game::updateHouses(float dt) {
-    const float FLOOR_TOP = grassLayer.y + grassLayer.height;   // ~105
+    const float FLOOR_TOP = grassLayer.y + grassLayer.height;
 
     for (auto& h : floatingHouses) {
         h.update(gravityEnabled, dt, FLOOR_TOP);
@@ -1285,7 +1272,7 @@ void Game::updateApple(float dt) {
 
     case APPLE_FALLING:
         // Caida dramatica del arbol (gravedad suave para mayor impacto visual)
-        apple.velocityY -= 0.20f;    // <- mas lento que las cajas para dar drama
+        apple.velocityY -= 0.20f; 
         apple.y += apple.velocityY;
 
         if (apple.y - apple.height / 2.0f <= FLOOR_TOP) {
@@ -1353,7 +1340,7 @@ void Game::handlePickupDrop() {
         savedWorldX = player->x;
         savedWorldY = player->y;
         player->x = 340.0f;
-        player->y = 120.0f;   // <- mismo HOUSE_NEWTON_Y que en render
+        player->y = 120.0f;
         player->velocityX = 0.0f;
         player->velocityY = 0.0f;
         player->stop();
@@ -1435,7 +1422,7 @@ void Game::handlePickupDrop() {
                 AudioManager::playBoxLand();
                 return;
             }
-        }   // <-- ESTA LLAVE FALTABA. Cierra el if de Zone2.*/
+        }*/
 
         // Lanzamiento normal (todas las zonas)
         bool wasHeavy = (carriedBoxIndex >= 0 &&
@@ -1484,7 +1471,6 @@ void Game::handlePickupDrop() {
             if (SceneManager::currentScene == SCENE_ZONE2 && i == Zone2::CART_INDEX) continue;
             Box& box = boxes[i];
             if (!box.isMovable || box.isBeingCarried) continue;
-            // ... resto igual que antes
 
             float dx = std::abs(box.x - player->x);
             float dy = std::abs(box.y - player->y);
@@ -1590,7 +1576,6 @@ void Game::resolvePlayerBoxCollisions() {
                 }
             }
             else {
-                // Caja cayendo encima de Newton -> apartarlo lateralmente
                 if (box.velocityY < -2.0f && !player->isCarrying) {
                     float pushDir = (player->x >= box.x) ? 1.0f : -1.0f;
                     player->x += pushDir * (std::abs(dD) + box.width / 2.0f + 4.0f);
@@ -1850,7 +1835,7 @@ void Game::renderGameWorld() {
     for (auto& p : platforms) p.render();
 
     // Casa grande en espacio de mundo (con la transformacion de camara)
-    if (TutorialOverlay::isCompleted()) {   // <- agregar esta línea
+    if (TutorialOverlay::isCompleted()) {
         for (auto& h : floatingHouses) {
             if (!h.isWorldSpace) continue;
 

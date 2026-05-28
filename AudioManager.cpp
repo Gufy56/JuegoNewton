@@ -29,9 +29,9 @@ FMOD_SOUND* AudioManager::pasosMaderaSound = nullptr;
 FMOD_CHANNEL* AudioManager::chimeneaChannel = nullptr;
 FMOD_CHANNEL* AudioManager::pasosMaderaChannel = nullptr;
 
-float AudioManager::puertaVolume = 0.80f;  // <- ajusta aqui
-float AudioManager::chimeneaVolume = 0.30f;  // <- ajusta aqui
-float AudioManager::pasosMaderaVolume = 0.60f;  // <- ajusta aqui
+float AudioManager::puertaVolume = 0.80f;  
+float AudioManager::chimeneaVolume = 0.30f;  
+float AudioManager::pasosMaderaVolume = 0.60f;  
 
 float AudioManager::masterVolume = 1.0f;
 float AudioManager::musicVolume = 0.04f;
@@ -198,11 +198,7 @@ void AudioManager::playFloorImpact() {
     if (!system || !floorImpactSound) return;
     FMOD_CHANNEL* ch = nullptr;
     FMOD_CHECK(FMOD_System_PlaySound(system, floorImpactSound, nullptr, 0, &ch));
-
-    // Ajusta este multiplicador para subir/bajar el volumen del impacto
-    // 1.6f = original (muy alto)
-    // 0.6f = mas suave
-    const float IMPACT_VOL = 0.3f;   // <- modifica aqui
+    const float IMPACT_VOL = 0.3f;  
     if (ch) FMOD_Channel_SetVolume(ch, sfxVolume * masterVolume * IMPACT_VOL);
 }
 

@@ -89,7 +89,6 @@ void Zone2::init(std::vector<Platform>& platforms, std::vector<Box>& boxes) {
         FLOOR_WIDTH, 20.0f, false));
     platforms.push_back(Platform(-10, 300, 20, 600, false));
     platforms.push_back(Platform(2800, 300, 20, 600, false));  // pared derecha
-    // Sin rampa — se reemplaza por boost suave en update()
 
     // ---- Carreta: colision baja, sprite alto ----
     // CART_H_PHYS = 52 → Newton no flota encima
@@ -116,7 +115,6 @@ void Zone2::init(std::vector<Platform>& platforms, std::vector<Box>& boxes) {
     bgTrigoTrasero.texture.load("assets/Trigo_trasero_zona2.png");
     bgTrigoTrasero.scrollSpeed = 0.25f;
     bgTrigoTrasero.y = 100.0f; bgTrigoTrasero.width = 100.0f; bgTrigoTrasero.height = 100.0f;
-    // (El fix de BackgroundLayer repite los tiles para cubrir 800px)
 
     // Trigo frontal: justo sobre el suelo, DELANTE de Newton
     // y=0 to y=82 → cubre los pies de Newton (suelo en y=105) sin ocultar el cuerpo

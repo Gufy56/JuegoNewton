@@ -60,7 +60,7 @@ void TutorialOverlay::onKeyDown(unsigned char key, bool shiftHeld) {
         if (key == 'a' || key == 'A') movedLeft = true;
         if (key == 'd' || key == 'D') movedRight = true;
         if (movedLeft && movedRight) {
-            currentStep = STEP_SPRINT;   // <- va directo a SPRINT, sin JUMP
+            currentStep = STEP_SPRINT;
             AudioManager::playAchieved();
         }
         break;

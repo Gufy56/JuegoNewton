@@ -43,7 +43,7 @@ private:
     static const float FRAME_TIME;   // 0.5 s por fotograma
 
     // ---- Sprite del boton "Entrar [E]" ----
-    static Texture enterButtonTex;   // entrar_e.png (opcional)
+    static Texture enterButtonTex;
     static Texture bubbleTex;      // nube o burbuja para prompts
     static Texture lockedTex;      // candado o "bloqueado"
 

@@ -187,7 +187,7 @@ void Player::update(std::vector<Platform>& platforms) {
     }
     else if (currentState == CARRY) {
         idleTimer = 0;
-        headOffsetY = 36.0f;  // ← cabeza más baja cuando carga, ajusta aquí
+        headOffsetY = 36.0f;
         bodyOffsetY = 0;
     }
     else {

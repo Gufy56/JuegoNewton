@@ -55,7 +55,7 @@ private:
 
     // ---- Helpers ----
     static void renderBackground();
-    static void renderTitle();   // descomenta cuando tengas el sprite del titulo
+    static void renderTitle(); 
     static void renderButton();
     static void renderNewton();
     static void renderText(const char* text, float x, float y, float scale,

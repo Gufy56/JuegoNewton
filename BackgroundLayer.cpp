@@ -22,7 +22,7 @@ void BackgroundLayer::render(float cameraX, float shakeX, float shakeY) {
 
     float offset = std::fmod((cameraX + shakeX) * scrollSpeed, width);
     float startX = -offset;
-    float baseY = y + shakeY;  // <- suelo y montañas también tiemblan
+    float baseY = y + shakeY; 
 
     int numTiles = (width > 0.0f) ? (int)(900.0f / width) + 3 : 5;
     for (int i = -1; i < numTiles; i++) {

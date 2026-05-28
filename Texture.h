@@ -7,7 +7,7 @@ public:
     Texture();
     ~Texture();
 
-    // Copiar duplicaría el handle de GPU y causaría double-free → eliminado
+    // Copiar duplicaría el handle de GPU y causaría double-free -> eliminado
     Texture(const Texture&) = delete;
     Texture& operator=(const Texture&) = delete;
 

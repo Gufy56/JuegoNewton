@@ -70,7 +70,7 @@ enum GravitySeqState {
     GRAV_SURPRISED,     // Newton sorprendido, pausa (1.5 s)
     GRAV_SHAKE,         // shake + temblor.mp3 (0.8 s)
     GRAV_FALL,          // casas caen + suspenso (5 s)
-    GRAV_POST           // todo terminado - aqui va la nueva musica
+    GRAV_POST
 };
 
 // ============================================================
@@ -112,7 +112,7 @@ public:
 
     // ---- Arbol y manzana ----
     static Texture treeTex;
-    static Texture questionMarkTex;   // "?" sobre Newton (sprite opcional)
+    static Texture questionMarkTex;
     static float   treeX, treeY, treeSize;
     static Apple   apple;
     static Texture appleTex;
@@ -142,7 +142,6 @@ private:
     static void updateHouses(float dt);
     static void triggerGravityEvent();  // inicia la secuencia dramatica
     static void restoreTutorialWorld();
-    // En la sección private, junto a los otros statics:
     static void renderCredits();
 
     static bool  gameWorldReady;
